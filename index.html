@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find danske radiostationer og se gratis dansk live-tv uden betalingsabonnement.">
+<title>Frekvens — Dansk radio og tv</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="shell top"><a class="brand" href="./"><span class="mark" aria-hidden="true">▂▅▇▅▂</span> frekvens<span class="period">.</span></a><span class="country"><span aria-hidden="true">🇩🇰</span> Danmark</span></div></header>
+<main class="shell">
+<section class="hero" aria-labelledby="intro">
+<div id="wave" aria-hidden="true"></div>
+<div class="hero-copy"><p class="eyebrow"><span class="dot"></span> RADIO & TV PÅ NETTET</p><h1 id="intro">Danmark<br>på <em>frekvensen.</em></h1><p>Lyt til dansk radio og find live-tv uden betalingsabonnement.</p></div>
+</section>
+<section class="catalog" aria-label="Kanalkatalog">
+<div class="toolbar">
+<div class="tabs" aria-label="Vis kanaler"><button data-view="radio" aria-pressed="true">◉ <span>Radio</span></button><button data-view="tv" aria-pressed="false">▣ <span>Live-tv</span></button><button data-view="favorites" aria-pressed="false">♡ <span>Favoritter</span></button></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Søg efter en kanal" aria-label="Søg efter en kanal"></label>
+</div>
+<div class="section-title"><h2 id="section-name">Radiokanaler</h2><span id="count" aria-live="polite"></span></div>
+<p id="notice" hidden></p>
+<div id="stations" class="cards"></div>
+<button id="more" class="more" hidden>Vis flere kanaler</button>
+</section>
+<footer>Frekvens · Dansk radio og live-tv <a href="https://www.radio-browser.info/" target="_blank" rel="noopener noreferrer">Radiokatalog fra Radio Browser</a></footer>
+</main>
+<aside id="player" class="player" aria-label="Radioafspiller" hidden><div class="shell player-inner">
+<button id="toggle" class="play" type="button" aria-label="Afspil">▶</button><div class="playing"><strong id="track"></strong><span id="state" role="status"></span></div>
+<a id="stream-source" class="source" target="_blank" rel="noopener noreferrer" hidden>Åbn hos stationen</a>
+<label class="volume"><span>Lydstyrke</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.7"></label>
+<button id="close" class="icon close" aria-label="Luk afspiller">×</button><audio id="audio" preload="none"></audio>
+</div></aside>
+</body>
+</html>
