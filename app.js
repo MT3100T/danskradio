@@ -221,6 +221,7 @@ fetch('radio.json').then(response => {
   if (!response.ok) throw new Error('Radio catalog unavailable')
   return response.json()
 }).then(rows => {
+  const priority = ['DR P3','DR P4 København','DR P1','Vinylhits.dk','Classic FM','DR P8 JAZZ','DR P6 BEAT','DR P2','myROCK']
   const grouped = new Map()
   for (const [name, stream, homepage, tags, hls] of rows) {
     const key = name.replace(/ \((aac|mp3)\)$/i, '').toLocaleLowerCase('da')
@@ -231,19 +232,12 @@ fetch('radio.json').then(response => {
     if (!station.homepage) station.homepage = safeUrl(homepage)
     grouped.set(key, station)
   }
-  const alphabet = new Intl.Collator('da', { sensitivity: 'base', numeric: true })
-  const pChannel = /^(?:(?:DR|Danmarks Radio)\s+)?P(\d+)\b/i
-  radio = [...grouped.values()].sort((a, b) => {
-    const pA = a.name.match(pChannel)
-    const pB = b.name.match(pChannel)
-    if (pA && pB) {
-      return Number(pA[1]) - Number(pB[1]) ||
-        alphabet.compare(a.name.slice(pA[0].length), b.name.slice(pB[0].length))
-    }
-    if (pA) return -1
-    if (pB) return 1
-    return alphabet.compare(a.name, b.name)
-  })
+  radio = [...grouped.values()]
+  const rank = name => {
+    const index = priority.indexOf(name)
+    return index < 0 ? priority.length : index
+  }
+  radio.sort((a, b) => rank(a.name) - rank(b.name))
   loadState = 'loaded'
   render()
 }).catch(() => { loadState = 'failed'; render() })
